@@ -2,9 +2,16 @@ Neural Causal Laws Studio, copyright 2026 Davide Bragetti.
 Original software is Apache-2.0. Original documentation, figures and authorised
 aggregate measurements are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 Attribution and scientific scope are recorded in CITATION.cff and docs/EVIDENCE.md.
-The MNIST dataset of LeCun, Cortes and Burges is referenced for context only.
-No dataset images, weights or individual records are distributed. Illustrative
-digits are input labels. No rights in third-party datasets are granted here.
+mnist-samples.json contains six images from the MNIST test split by Yann LeCun,
+Corinna Cortes and Christopher J. C. Burges, derived from NIST datasets.
+These image samples and the displayed pixel adaptations are CC BY-SA 3.0
+Unported (https://creativecommons.org/licenses/by-sa/3.0/).
+Source: https://github.com/cvdfoundation/mnist
+License reference: https://keras.io/2/api/datasets/mnist/
+The six arrays preserve the original grayscale bytes. The browser overlays
+pixel positions and changes the indicated intensities for the demonstrations.
+The RNN labels are supplied by the constructed example. No model weights,
+training files or private run records are distributed.
 The distribution includes React, React DOM and Scheduler. Dependency notices follow.
 
 react 18.3.1

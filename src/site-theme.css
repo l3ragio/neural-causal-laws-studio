@@ -1,0 +1,63 @@
+:root{
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:Spectral,"Source Serif 4",Georgia,serif;
+  --bg:#1b1b1e;--paper:#202024;--line:#39393f;--ink:#e7e7ec;--muted:#b0b0bb;
+  --teal:#8ab4f8;--orange:#ffc092;--soft:#2a2a31;--strong:#293857;--accent-bg:#36588a;
+  --bar:#1e1e21;--btn:#28282f;--heading:#e1e1ea;--focus:#ffbd78;
+  background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.53 var(--sans)
+}
+:root[data-studio-theme=light]{
+  --bg:#f7f8fb;--paper:#fff;--line:#d6dbe4;--ink:#253144;--muted:#536078;
+  --teal:#25568d;--orange:#9d4c27;--soft:#edf0f6;--strong:#e1ebf9;--accent-bg:#285789;
+  --bar:#fff;--btn:#f5f7fb;--heading:#19283b;--focus:#9a4f1d;color-scheme:light
+}
+a{color:var(--teal)}
+p{color:var(--muted)}
+main>.hero p,.card>p,.p0-intro p{font-family:var(--serif);font-size:clamp(16px,1.3vw,18px)}
+h1,h2,.p0-study h2,.search-panel h3{color:var(--heading);font-family:var(--serif)}
+small,.small{color:var(--muted)}
+small{font-size:.77rem;letter-spacing:.075em}
+.mast{background:var(--bar);color:var(--ink);border-bottom:1px solid var(--line)}
+.mast .studio-site-bar,.mast .studio-lab-bar{min-height:50px;justify-content:space-between}
+.mast .studio-site-bar{border-bottom:1px solid var(--line);gap:4px 15px}
+.studio-site-bar nav span{font-size:.85rem;color:var(--muted);padding:8px 10px}
+.mast nav a{border-bottom:2px solid transparent;color:var(--muted)}
+.mast .site-owner,.mast .brand{color:var(--heading);font-family:var(--sans);font-weight:680}
+.mast .brand{font-size:1.04rem;padding:10px 0}
+.mast nav a:hover,.mast nav a[aria-current]{background:var(--soft);border-color:var(--teal);color:var(--ink)}
+.theme-control{min-height:30px;font-size:.79rem;padding:3px 8px;margin:6px 0}
+.hero{padding-top:30px}
+.card,.p0-study section,.p0-intro{background:var(--paper);border-color:var(--line);box-shadow:none;border-radius:10px}
+button,input,select{background:var(--btn);border-color:var(--line);color:var(--ink)}
+button:hover,button[aria-pressed=true]:hover{background:var(--soft);color:var(--ink);border-color:var(--teal)}
+button[aria-pressed=true],.circuit-tabs button[aria-pressed=true],.search-distances button[aria-pressed=true]{background:var(--strong);border-color:var(--teal);color:var(--ink)}
+.bits button:first-child:not([aria-pressed]),.ribbon button{color:#fff;background:var(--accent-bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--focus)}
+.ribbon,.callout,.strip span,.strip span:nth-of-type(-n+2),td,td button,code{background:var(--soft);color:var(--ink)}
+.strip em{color:var(--muted)}
+.callout{border-left-color:var(--teal)}
+.big,.rust{color:var(--orange)}
+.circuit-workbench,.search-panel{background:var(--paper);border-color:var(--line)}
+.circuit-toolbar,.circuit-inspector{border-color:var(--line)}
+.circuit-svg{fill:var(--ink)}
+.circuit-column{fill:var(--soft);stroke:var(--line)}
+.circuit-unit rect{fill:var(--paper);stroke:var(--muted)}
+.circuit-unit.active rect,.circuit-matrix .strong{fill:var(--strong);background:var(--strong);stroke:var(--teal);color:var(--ink)}
+.circuit-unit.selected rect,.circuit-unit:focus-visible rect{stroke:var(--teal)}
+.circuit-edge{stroke:var(--teal)}
+.circuit-edge.negative{stroke:var(--orange)}
+.circuit-edge.attention,.circuit-edge.recurrent{stroke:#ad92dc}
+.circuit-inspector h3 span,.circuit-legend{color:var(--muted)}
+.search-baseline,.search-bit-row span{background:var(--soft);color:var(--ink)}
+.search-list article{background:var(--paper);border-color:var(--line)}
+.p0-study .p0-polarity,.p0-study .p0-stored,.p0-study .p0-architecture,.p0-study .p0-panel{color:var(--ink)}
+.p0-study .sa-def-table,.p0-study .p0-strip-track{color:var(--ink)}
+.p0-study .p0-insight,.p0-study .p0-architecture ol li{background:var(--soft);color:var(--ink)}
+.p0-study .p0-architecture ol li span,.p0-study .p0-controls dt{color:var(--muted)}
+.p0-study .p0-insight a{color:var(--teal)}
+@media(max-width:720px){
+  .mast .studio-site-bar nav a,.studio-site-bar nav span{padding:7px 5px}
+  .mast .studio-lab-bar{align-items:flex-start;flex-direction:column;gap:0}
+  .mast nav a{padding:8px 6px}
+  .hero{padding-top:23px}
+}

@@ -34,7 +34,7 @@ function Bits({ groups, value, base }: { groups: readonly Group[], value: number
   </div>
 }
 
-export function BooleanSearch({ base, groups, criteria, summary, open, description, groupLabel }: {
+export function BooleanSearch({ base, groups, criteria, summary, open, description, groupLabel, openLabel='Open in graph', changes }: {
   base: number
   groups: readonly Group[]
   criteria: readonly Criterion[]
@@ -42,6 +42,8 @@ export function BooleanSearch({ base, groups, criteria, summary, open, descripti
   open: (input: number) => void
   description: string
   groupLabel?: string
+  openLabel?: string
+  changes?: (reference:number,input:number)=>string
 }) {
   const [criterion, setCriterion] = useParam('criterion', criteria[0].id, criteria.map(item => item.id))
   const [metric, setMetric] = useParam('distanceBy', 'bits', groupLabel ? ['bits','groups'] : ['bits'])
@@ -90,7 +92,8 @@ export function BooleanSearch({ base, groups, criteria, summary, open, descripti
     {bucket.matches.length>0 && <div className="search-list">
       {bucket.matches.slice(first,first+pageSize).map(value => <article key={value}>
         <Bits groups={groups} value={value} base={anchor}/><output>{summary(value)}</output>
-        <button type="button" onClick={() => {setReference(anchor);open(value)}}>Open in graph</button>
+        <button type="button" onClick={() => {setReference(anchor);open(value)}}>{openLabel}</button>
+        {changes && <p className="small search-pixel-changes">{changes(anchor,value)}</p>}
       </article>)}
       {bucket.matches.length > pageSize && <div className="circuit-tools">
         <button type="button" disabled={first===0} onClick={() => setOffset(first/pageSize-1)}>Previous matches</button>

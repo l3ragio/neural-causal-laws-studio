@@ -1,4 +1,4 @@
-import React,{useState} from 'react'
+import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Paper0StudyView} from './views/Paper0StudyView'
 import {Time} from './views/Time'
@@ -6,10 +6,11 @@ import {Routes} from './views/Routes'
 import {useParam} from './params'
 import {modelFibres,siteFibres,Contract,Site} from './platform/causalKnowledge'
 import './styles.css'
+import './site-theme.css'
 const papers=[
- ['Paper 0 · Feedforward','25536339','neural-causal-law-synthesis'],
- ['Paper A · Recurrent','25536403','what-a-causal-law-does-not-fix'],
- ['Paper B · Transformers','25536466','what-interventions-can-recover'],
+ ['Paper 0 · Feedforward','25538045','neural-causal-law-synthesis'],
+ ['Paper A · Recurrent','25538111','what-a-causal-law-does-not-fix'],
+ ['Paper B · Transformers','25538174','what-interventions-can-recover'],
  ['Closure of Causal Antecedents','24538897','closure-of-causal-antecedents'],
  ['Closure of Causal Consequents','25256752','closure-of-causal-consequents'],
  ['Understanding Causal Laws','25215254',''],
@@ -50,10 +51,19 @@ const allowed = new Set('lab n cut law A B v read context factor world heads pat
 for (const name of [...params.searchParams.keys()]) if (!allowed.has(name)) params.searchParams.delete(name)
 params.hash=''
 history.replaceState(null,'',params)
+const home='https://l3ragio.github.io/'
+const research=home+'research/'
 function App(){
  const key=new URL(location.href).searchParams.get('lab')||'rnn'
  const lab=labs.find(l=>l[0]===key)
  const [status,set]=useState('')
+ const [theme,setTheme]=useState(()=>{
+  try{return localStorage.getItem('studio-theme')==='light'?'light':'dark'}catch{return 'dark'}
+ })
+ useEffect(()=>{
+  document.documentElement.dataset.studioTheme=theme
+  try{localStorage.setItem('studio-theme',theme)}catch{/* The page still renders with storage disabled. */}
+ },[theme])
  function share(){
   navigator.clipboard?.writeText(location.href).then(()=>set('Link copied')).catch(()=>set(location.href))
   if(!navigator.clipboard)set(location.href)
@@ -64,8 +74,13 @@ function App(){
   link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
   link.download='laws-'+key+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
  }
- return <><header className="mast"><div><a className="brand" href="?lab=rnn"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M6 6L20 16L6 26M20 16H34" fill="none" stroke="#88ccc3" strokeWidth="2"/>{[[6,6],[6,26],[20,16],[34,16]].map(([x,y])=><circle key={x+y} cx={x} cy={y} r={4} fill={x===34?'#ffbf90':'#c3eee8'}/>)}</svg>Neural Causal Laws Studio</a>
- <nav>{labs.map(([id,n])=><a key={id} href={'?lab='+id} aria-current={key===id?'page':undefined}>{n}</a>)}</nav></div></header>
+ return <><header className="mast">
+ <div className="studio-site-bar">
+  <nav aria-label="Main site"><a className="site-owner" href={home}>Davide Bragetti</a><a href={research}>Research</a><span aria-current="location">Studio</span></nav>
+  <button type="button" className="theme-control" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'Light mode':'Dark mode'}</button>
+ </div>
+ <div className="studio-lab-bar"><a className="brand" href="?lab=rnn">Neural Causal Laws Studio</a>
+ <nav aria-label="Laboratories">{labs.map(([id,n])=><a key={id} href={'?lab='+id} aria-current={key===id?'page':undefined}>{n}</a>)}</nav></div></header>
  {lab?<main>
  <div className="hero"><div><small>Lab 0{labs.indexOf(lab)+1} &nbsp; / &nbsp; {lab[1]}</small><h1>{lab[2]}</h1><p>{lab[3]}</p></div>
  <aside><div className="bits"><button onClick={share}>Copy link</button><button onClick={download}>Save results</button><a href={'?lab='+key}>Reset</a></div>
@@ -75,6 +90,6 @@ function App(){
  <details className="card" id="papers"><summary>Read the preprints and foundations</summary>
  {papers.map(([title,doi,slug])=><p key={doi}>{title} · <a href={'https://doi.org/10.5281/zenodo.'+doi}>10.5281/zenodo.{doi}</a> {slug&&<a href={'https://l3ragio.github.io/research/papers/'+slug+'/'}> · Research page</a>}</p>)}</details>
  </main>:<main><h1>Unknown laboratory</h1><a href="?lab=rnn">Open the recurrent example</a></main>}
- <footer>Davide Bragetti · <a href="https://github.com/l3ragio/neural-causal-laws-studio">Source</a> · <a href="https://github.com/l3ragio/neural-causal-laws-studio/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://l3ragio.github.io/posts/when-causes-become-consequences/">Read the story</a> · <a href="./NOTICE.txt">Notices</a> · Software Apache-2.0 · Text and original data CC BY 4.0</footer></>
+ <footer><a href={home}>Davide Bragetti</a> · <a href={research}>Research</a> · <a href="https://github.com/l3ragio/neural-causal-laws-studio">Source</a> · <a href="https://github.com/l3ragio/neural-causal-laws-studio/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://l3ragio.github.io/posts/when-causes-become-consequences/">Read the story</a> · <a href="./NOTICE.txt">Licences and data credits</a></footer></>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

@@ -1,10 +1,24 @@
 import {buildSync} from 'esbuild'
 import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/booleanPair';export * from './src/platform/booleanSearch';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
 const t=await import('data:text/javascript;base64,'+Buffer.from(code.text).toString('base64'))
 const json=f=>JSON.parse(readFileSync(f))
 const stats=json('src/counts.json'),obs=json('public/observations.json')
+const mnist=json('public/mnist-samples.json')
+assert.equal(mnist.split,'test')
+assert.equal(mnist.size,28)
+assert.equal(Object.keys(mnist.samples).length,6)
+for(const [id,label] of [[2450,3],[4,4],[0,7],[1,2],[8,5],[7,9]]){
+ const {rows,label:actual,sha256}=mnist.samples[id]
+ assert.equal(actual,label)
+ assert.equal(rows.length,28)
+ assert.ok(rows.every(row=>/^[0-9a-f]{56}$/.test(row)))
+ const pixels=Buffer.from(rows.join(''),'hex')
+ assert.equal(createHash('sha256').update(pixels).digest('hex'),sha256)
+ assert.ok((id===2450?[0,1]:[26,27,54]).every(i=>pixels[i]===0))
+}
 const changed = (input,base) => t.directTarget(input>>>8,input&255,152)!==t.directTarget(base>>>8,base&255,152)
 const byteBits = t.searchBooleanDomain(152<<8,[8,8],false,input=>changed(input,152<<8))
 assert.equal(byteBits[1].evaluated,16)

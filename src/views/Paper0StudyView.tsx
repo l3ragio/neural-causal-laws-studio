@@ -4,6 +4,7 @@ import { directRegionPath, directTarget, editCase, encodePair, PAPER0_KEYS, pape
 import './paper0.css';
 import { FeedforwardCircuit } from './FeedforwardCircuit'
 import { BooleanSearch } from './BooleanSearch'
+import { FeedforwardPixels } from './MnistPixels'
 
 const fmt = new Intl.NumberFormat('en-US');
 const NUM = paper0Evidence.domain;
@@ -122,9 +123,10 @@ export function Paper0StudyView() {
   return <div className="p0-study" data-testid="paper0-study">
     <header className="p0-intro"><h2>Paper 0 · FFNN/MNIST</h2>
       <p>Antecedent, defeat and preservation on a fixed MNIST anchor. The published results concern one baseline network, one anchor and the declared intervention domains.</p>
-      <a href="#boolean-search">Search pixel intensities</a>{' · '}
+      <a href="#mnist-pixels">View the MNIST pixels</a>{' · '}<a href="#boolean-search">Search pixel intensities</a>{' · '}
       <a href={SOURCE.url}>Published evidence · {SOURCE.edition}</a>
     </header>
+    <FeedforwardPixels x={v0} y={v1} onX={setV0} onY={setV1} target={target} threshold={row.antecedent}/>
     <section aria-label="Published network architecture" className="p0-architecture">
       <h3>Published classifier</h3>
       <ol aria-label="Feedforward computation">
@@ -140,8 +142,6 @@ export function Paper0StudyView() {
         <label>Target class <select value={target} onChange={event => setTarget(Number(event.target.value))} data-testid="paper0-target">
           {paper0Evidence.direct.map(view => <option key={view.target}>{view.target}</option>)}
         </select></label>
-        <label>Pixel 0 intensity <output>{v0}</output><input type="range" min="0" max="255" value={v0} onChange={event => setV0(Number(event.target.value))} /></label>
-        <label>Pixel 1 intensity <output>{v1}</output><input type="range" min="0" max="255" value={v1} onChange={event => setV1(Number(event.target.value))} /></label>
         <dl data-testid="paper0-decision">
           <div><dt>Antecedent on pixel 0 ≥ {row.antecedent}</dt><dd>{v0 >= row.antecedent ? 'Holds' : 'Absent'}</dd></div>
           <div><dt>Strong-defeat condition on pixel 1 ≥ {row.defeater}</dt><dd>{v1 >= row.defeater ? 'Holds' : 'Absent'}</dd></div>
@@ -163,7 +163,12 @@ export function Paper0StudyView() {
         { id: 'same-target', label: 'Same target-class event, different margin', match: (input,base) => pairEvent(input) === pairEvent(base) && pairMargin(input) !== pairMargin(base) },
       ]}
       summary={input => `Target ${target} ${pairEvent(input) ? 'present' : 'absent'} · integer margin ${pairMargin(input)}`}
-      open={input => {setV0(input >>> 8);setV1(input & 255);setView('boolean');document.getElementById('feedforward-computation')?.scrollIntoView()}}/>
+      changes={(before,after)=>[before>>>8,before&255].flatMap((old,i)=>{
+        const value=i?after&255:after>>>8
+        return old===value?[]:[`Pixel ${i} (r0, c${i}) · ${old} → ${value}`]
+      }).join(' / ')}
+      openLabel="Show on MNIST image"
+      open={input => {setV0(input >>> 8);setV1(input & 255);setView('boolean');document.getElementById('mnist-pixels')?.scrollIntoView()}}/>
     <OnePixel target={target} />
     <StoredComparison target={target} />
   </div>;

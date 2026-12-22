@@ -3,6 +3,7 @@ import {useParam,fmt} from '../params'
 import {describe,pattern,modes,circuit,range,word,minimal,y,effects} from '../platform/temporalAtlas'
 import {Net} from './Net'
 import {BooleanSearch} from './BooleanSearch'
+import {RecurrentPixels,temporalPixelChanges} from './MnistPixels'
 import stats from '../counts.json'
 function Evidence(){
  const [info,set]=useState<any>()
@@ -63,6 +64,8 @@ export function Time({atlas}:{atlas:boolean}){
  <label>Construction<select value={preset} onChange={e=>setF(pattern(n,a,+e.target.value))}>{preset<0&&<option value={-1}>Custom</option>}{modes.map((l,i)=><option value={i} key={i}>{l}</option>)}</select></label>
  <label>Law ID<input type="number" value={f} min="0" max={2**(2**n)-1} onChange={e=>setF(Math.min(2**(2**n)-1,Math.max(0,Math.trunc(+e.target.value))))}/></label>
  <button onClick={()=>{reset(2,1);setF(10);setL('digit');setV(1)}}>Paper A · S7 example</button></div>
+ <RecurrentPixels width={n} cut={a} prefixA={p} prefixB={u} suffix={v} onA={setP} onB={setU} onSuffix={setV}
+   recalls={[temporalResult(p*r+v).final,temporalResult(x).final]}/>
  <div className="grid">{atlas?matrix:runs}{atlas?runs:matrix}
  <section className="card"><small>Prime conditions · full Boolean domain</small><h2>What is sufficient?</h2>
  <p>{pos.length?pos.map(x=><code key={x}>{x}</code>):'The event is impossible.'}</p><h3>What is necessary?</h3>
@@ -88,7 +91,9 @@ export function Time({atlas}:{atlas:boolean}){
      }},
    ]}
    summary={input=>{const run=temporalResult(input);return `Final pair (9, ${run.final}) · ${run.error?'recall error':'correct recall'}`}}
-   open={input=>{setU(input>>>b);setV(input&(r-1));chooseHistory('B');setRepresentation('boolean');document.getElementById('recurrent-computation')?.scrollIntoView()}}/>
+   changes={(before,after)=>temporalPixelChanges(before,after,n,a)}
+   openLabel="Show in MNIST sequence"
+   open={input=>{setU(input>>>b);setV(input&(r-1));chooseHistory('B');setRepresentation('boolean');document.getElementById('mnist-sequence')?.scrollIntoView()}}/>
  <div><h3>Response profiles</h3>{d.cls.map((s,t)=><p key={t}><b>P{t+1}</b> · {range(m).filter(h=>d.sig[h]===s).map(h=>word(h,a)).join(', ')} → <code>{s}</code></p>)}
  <h3>Binary laws by minimum number of states</h3>{Object.entries(cut.profiles).map(([k,v])=><div className="bar" key={k}>k={k}<progress max={2**(2**n)} value={Number(v)}/>{fmt(Number(v))}</div>)}</div>
  <details><summary>Weights, biases and scope</summary><p>Each prefix unit computes ReLU(matches − {a} + 1). Each pair unit computes ReLU(prefix unit + suffix matches − {b}). A positive literal contributes x and a negative literal contributes 1−x. Exactly one pair unit is active. The error e sums the units with a positive error label. The subtype s sums positive error units whose first bit is 1. Both registers hold for three steps with unit self-weight. Recall is 2 + 5e + s. The network stores {m} possible prefix codes, which can exceed the minimum. The ideal local channel copies the supplied digits.</p></details>

@@ -18,7 +18,9 @@ All calculations run in the browser. No inference server, uploaded input, tracki
 
 The FFNN laboratory shows the 784 → 128 → 10 topology and highlights the connections for a chosen unit. Its ReLU reference and bit-by-bit Boolean circuit compute the same target event on the two-pixel slice. The recurrent laboratory lets you follow either history through all five steps with the shared recurrent connections visible. The Transformer laboratory exposes the selected head’s query–key scores, softmax weights, value products and residual write. Select a unit or jump to its layer to inspect its inputs and output.
 
-**Search the Boolean inputs** enumerates the declared finite domain at each exact distance from the reference input. The FFNN view counts bit flips in two intensity bytes or changes to whole pixel values. The RNN view compares property bits, local digits and final recall. The Transformer view compares the six route facts, route identity and the final verdict. A result opens in the corresponding Boolean graph.
+**Search the Boolean inputs** enumerates the declared finite domain at each exact distance from the reference input. The FFNN view counts bit flips in two intensity bytes or changes to whole pixel values. The RNN view compares property bits, local digits and final recall. The Transformer view compares the six route facts, route identity and the final verdict. A result loads its configuration into the image and Boolean views where applicable.
+
+The FFNN laboratory shows its exact MNIST test anchor at index 2450 and the linked two-pixel controls. The RNN laboratory displays two sequences of real MNIST digits using a declared corner-pixel encoding of the constructed Boolean properties. The six display samples have their own CC BY-SA 3.0 attribution in the [data notices](public/NOTICE.txt).
 
 ## Quick start
 

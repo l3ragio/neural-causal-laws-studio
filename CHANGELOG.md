@@ -6,6 +6,8 @@ Added the complete feedforward topology, the equivalent Boolean computation on t
 
 The three architecture laboratories now enumerate comparisons by exact bit distance. FFNN and recurrent comparisons can also count the pixel positions or images whose inputs change. Select a match to inspect it in the Boolean circuit.
 
+The FFNN and recurrent labs show six attributed MNIST test images, marked pixels and magnified values. The Studio includes links to the main site and Research, with light and dark styling based on the main site's palette.
+
 ## 1.0.0 · 22 December 2026
 
 First public edition. Five client-side labs, a finite atlas with independent reconstruction, numerical attention diagrams, exact fingerprints, public evidence schemas and shareable experiments.
