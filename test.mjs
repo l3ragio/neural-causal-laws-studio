@@ -1,7 +1,7 @@
 import {buildSync} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
+const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/booleanPair';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
 const t=await import('data:text/javascript;base64,'+Buffer.from(code.text).toString('base64'))
 const json=f=>JSON.parse(readFileSync(f))
 const stats=json('src/counts.json'),obs=json('public/observations.json')
@@ -9,7 +9,11 @@ assert.equal(obs.events,obs.lags['1']+obs.lags['3'])
 assert.equal(obs.replacements,34659)
 for(const row of t.paper0Evidence.direct){
  let count=0
- for(let x=0;x<256;x++)for(let y=0;y<256;y++)count+=t.directTarget(x,y,row.antecedent)
+ for(let x=0;x<256;x++)for(let y=0;y<256;y++){
+  const target=t.directTarget(x,y,row.antecedent)
+  assert.equal(t.booleanPair(x,y,row.antecedent).target,target)
+  count+=target
+ }
  assert.equal(count,row.pairTargetCount)
 }
 for(let i=0;i<64;i++)for(const merged of [false,true]){

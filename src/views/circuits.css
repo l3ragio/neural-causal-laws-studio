@@ -1,0 +1,31 @@
+.circuit-workbench{border:1px solid #c8d8dc;border-radius:12px;background:#f8fbfb;margin:16px 0;overflow:hidden}
+.circuit-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 15px;border-bottom:1px solid #d5e0e2}
+.circuit-toolbar label,.circuit-tools label{font-size:.875rem}
+.circuit-legend{display:flex;flex-wrap:wrap;gap:6px 12px;color:#405c6b;font-size:.75rem}
+.circuit-legend span::before{content:'';display:inline-block;width:15px;margin-right:5px;border-top:2px solid #16766c;vertical-align:middle}
+.circuit-legend span:nth-child(2)::before{border-color:#ad4d29}
+.circuit-legend span:nth-child(3)::before{border-top:2px dashed #6354a0}
+.circuit-scroll{overflow:auto;overscroll-behavior-inline:contain}
+.circuit-svg{display:block;margin:auto;font:11px system-ui,sans-serif;fill:#17384b}
+.circuit-column{fill:#eef4f5;stroke:#e3edef}
+.circuit-heading{text-anchor:middle;font-weight:700;font-size:12px}
+.circuit-edge{fill:none;stroke:#16766c}
+.circuit-edge.negative{stroke:#ad4d29}
+.circuit-edge.recurrent,.circuit-edge.attention{stroke:#6354a0;stroke-dasharray:4 3}
+.circuit-unit{cursor:pointer;outline:none}
+.circuit-unit rect{fill:#fff;stroke:#89a5af}
+.circuit-unit.active rect{fill:#d7eee7;stroke:#417e76}
+.circuit-unit.selected rect,.circuit-unit:focus-visible rect{stroke:#145b66;stroke-width:2.5}
+.circuit-unit text{text-anchor:middle;pointer-events:none}
+.circuit-value{font-size:10px;font-weight:700}
+.circuit-inspector{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:4px 20px;padding:12px 15px;border-top:1px solid #d5e0e2}
+.circuit-inspector h3{margin:0}.circuit-inspector h3 span{color:#126657}
+.circuit-inspector p,.circuit-inspector ul{font-size:.875rem;margin:5px 0 0}
+.circuit-inspector ul{padding-left:17px;max-height:155px;overflow:auto}
+.circuit-tools,.circuit-tabs{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:10px 0}
+.circuit-tabs button[aria-pressed=true]{background:#15635e;color:#fff;border-color:#15635e}
+.circuit-matrix td,[data-testid=ffnn-topology]{font-variant-numeric:tabular-nums}
+.circuit-matrix .strong{background:#d7eee7;color:#17384b;font-weight:700}
+.circuit-canvas{display:block;background:#edf5f5;border-radius:10px;margin:12px auto;width:100%;min-width:650px;max-width:900px;height:auto;cursor:crosshair}
+.circuit-scroll:focus-visible,.circuit-tabs button:focus-visible,.circuit-canvas:focus-visible{outline:2px solid #145b66;outline-offset:-2px}
+@media(min-width:1200px){.circuit-svg{max-width:100%;height:auto}}

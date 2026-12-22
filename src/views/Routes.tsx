@@ -1,23 +1,8 @@
 import {useParam,fmt} from '../params'
 import {compute,recover} from '../platform/routes'
 import {CLASSES,TieRule} from '../platform/recoveryFingerprint'
+import {AttentionCircuit} from './AttentionCircuit'
 const configs:Record<string,string>={sep:'Separate · replace A',whole:'Separate · replace both',rep:'Verdict · replace',best:'Verdict · best decoder',count:'Count · best decoder',nf45:'Near fusion · 45°',nfwin:'Orthogonal · no ties',nfobl:'Oblique · no ties',custom:'Choose projection'}
-function Diagram({world,merged}:{world:number,merged:boolean}){
- const {tokens,heads,logit,access}=compute(world,merged)
- const box=(x:number,y:number,title:string,val:string,on=true)=><g><rect x={x} y={y} width={142} height={66} rx="9" fill={on?'#d9f0e9':'#f1f3f5'} stroke={on?'#348079':'#bec9d0'}/><text x={x+71} y={y+23}>{title}</text><text x={x+71} y={y+47} fontWeight="bold">{val}</text></g>
- return <div className="overflow"><svg className="diagram" viewBox="0 0 816 289" role="img" aria-label="Three tokens, shared ReLU, attention value paths and query readout">
- <defs><marker id="arrow" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#326868"/></marker></defs>
- {[0,1].map(i=><g key={i}>{box(4,29+i*118,'Route '+(i?'B':'A'),tokens[i].slice(0,3).join(' '),!!tokens[i][6])}{box(201,29+i*118,'Shared ReLU','r'+(i+1)+' = '+tokens[i][6],!!tokens[i][6])}
- <path d={'M146 '+(62+118*i)+' h54'} stroke="#326868" markerEnd="url(#arrow)"/></g>)}
- {heads.map(({weights,value},i)=>{const y=merged?121:62+i*118
- return <g key={i}>{weights.slice(0,2).map((w,j)=><path key={j} d={'M343 '+(62+118*j)+' L435 '+(y+(j?12:-12))} stroke="#326868" strokeWidth={w>.1?2:1} strokeDasharray={w>.1?'':'4 4'} markerEnd="url(#arrow)"/>)}
- {box(437,y-33,merged?'One head':'Head '+(i+1),value.toFixed(7),value>.1)}<path d={'M579 '+y+' L665 121'} stroke="#326868" markerEnd="url(#arrow)"/></g>})}
- {box(667,88,'Logit '+logit.toFixed(3),access?'Open':'Closed',access)}
- <text x="272" y="255">r = ReLU(Σ bits − 2)</text>
- <text x="511" y="255">Query · β = 20</text><path d={merged?'M511 237V155':'M511 237V214 M469 249H420V107H462V96'} fill="none" stroke="#326868" markerEnd="url(#arrow)"/>{!merged&&<path d="M511 237V214" stroke="#326868" markerEnd="url(#arrow)"/>}
- <text x="738" y="190">{merged?'2s − ½':'s₁ + s₂ − ½'}</text>
- </svg></div>
-}
 export function Routes(){
  const [w,setW]=useParam('world',56,63),[mode,setM]=useParam('heads','separate',['separate','merged'])
  const [id,setId]=useParam<string>('patch','nf45',Object.keys(configs)),[tie,setT]=useParam<TieRule>('tie','ge',['ge','gt','fail'])
@@ -31,8 +16,8 @@ export function Routes(){
  <div className="grid">{['K / P','J / Q'].map((l,i)=><div key={i}><h3>{l}</h3><div className="bits">{['Has key','Opens door','Leads inside'].map((name,h)=>{const b=1<<(5-i*3-h);return <button key={h} aria-pressed={!!(w&b)} onClick={()=>setW(w^b)}>{name} · {Number(!!(w&b))}</button>})}</div></div>)}</div>
  <div className="controls ribbon"><label>Query organisation<select value={mode} onChange={e=>setM(e.target.value as typeof mode)}><option value="separate">Two position-selective heads</option><option value="merged">One symmetric head</option></select></label>
  <b data-result="decision">World {w.toString(2).padStart(6,'0')} · {d.access?'Open':'Closed'}</b></div>
- <Diagram world={w} merged={mode==='merged'}/>
- <details><summary>Inspect the width-nine residual stream</summary><p>Rows encode the two routes and the query. Columns are three facts, query flag, two position indicators, detector and two writes. The query also attends to itself with zero detector value. Dashed paths have small positive attention weight.</p>
+ <AttentionCircuit world={w} merged={mode==='merged'}/>
+ <details><summary>Inspect the width-nine residual stream</summary><p>Rows encode the two routes and the query. Columns are three facts, query flag, two position indicators, detector and two writes. The query also attends to itself with zero detector value.</p>
  {d.tokens.map((t,i)=><p key={i}><code>{t.map(x=>+x.toPrecision(8)).join(' · ')}</code></p>)}{d.heads.map((h,i)=><p key={i}>Head {i+1} weights <code>{h.weights.map(x=>x.toPrecision(8)).join(' · ')}</code></p>)}</details>
  </section>
  <section className="card"><small>Exact enumeration · all 64 × 64 ordered pairs</small><h2>Can an intervention replace one route?</h2>

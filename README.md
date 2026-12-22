@@ -16,6 +16,8 @@ Can a system classify every item correctly and still give the wrong answer about
 
 All calculations run in the browser. No inference server, uploaded input, tracking, dataset download or pretrained model is needed. **Copy link** preserves the controls. **Save results** downloads a JSON reading of the displayed experiment. The URL describes the inputs and includes no patient, customer or participant data. Do not put sensitive data into query strings.
 
+The FFNN laboratory shows the 784 → 128 → 10 topology and highlights the connections for a chosen unit. Its ReLU reference and bit-by-bit Boolean circuit compute the same target event on the two-pixel slice. The recurrent laboratory lets you follow either history through all five steps with the shared recurrent connections visible. The Transformer laboratory exposes the selected head’s query–key scores, softmax weights, value products and residual write. Select a unit or jump to its layer to inspect its inputs and output.
+
 ## Quick start
 
 Use Node.js 22.12.0 and Python 3.13.1. From a clean checkout run

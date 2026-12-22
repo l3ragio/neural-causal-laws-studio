@@ -71,9 +71,10 @@ export function Time({atlas}:{atlas:boolean}){
  <p><b>Δ = {d1-d0} · </b>{d1===d0?'Unchanged effect':d1*d0<0?'Sign reversal':d0===0?'Context enables an effect':face[2]?'Saturation at one':'Blocked at zero'}</p>
  <p>Positive / negative contrasts per property</p>{effects(f,n).map(([up,dn],i)=><code key={i}>{sig[i]} ↑{up} ↓{dn}</code>)}</section>
  </div>
- <section className="card"><small>Executable ReLU construction · run B</small><h2>Where the distinction survives</h2>
- <div className="grid"><Net {...{n,a,f,active:x}}/><div><h3>Response profiles</h3>{d.cls.map((s,t)=><p key={t}><b>P{t+1}</b> · {range(m).filter(h=>d.sig[h]===s).map(h=>word(h,a)).join(', ')} → <code>{s}</code></p>)}
- <h3>Binary laws by minimum number of states</h3>{Object.entries(cut.profiles).map(([k,v])=><div className="bar" key={k}>k={k}<progress max={2**(2**n)} value={Number(v)}/>{fmt(Number(v))}</div>)}</div></div>
- <details><summary>Weights, biases and scope</summary><p>Each prefix unit computes ReLU(matches − {a} + 1). Each pair unit computes ReLU(prefix unit + suffix matches − {b}). For a positive literal a match contributes x, for a negative literal 1−x. The lines from bit groups bundle these signed inputs. Exactly one pair unit is active. The error e is the sum of selected units. The dashed sum s counts selected units with first bit 1. Both registers hold for three steps with unit self-weight. Recall is 2 + 5e + s. The network stores {m} possible prefix codes, which can exceed the minimum. The ideal local channel copies the supplied digits. No trained weights are used.</p></details>
+ <section className="card"><small>Executable ReLU construction</small><h2>Where the distinction survives</h2>
+ <Net {...{n,a,f,active:x,baseline:p*r+v}}/>
+ <div><h3>Response profiles</h3>{d.cls.map((s,t)=><p key={t}><b>P{t+1}</b> · {range(m).filter(h=>d.sig[h]===s).map(h=>word(h,a)).join(', ')} → <code>{s}</code></p>)}
+ <h3>Binary laws by minimum number of states</h3>{Object.entries(cut.profiles).map(([k,v])=><div className="bar" key={k}>k={k}<progress max={2**(2**n)} value={Number(v)}/>{fmt(Number(v))}</div>)}</div>
+ <details><summary>Weights, biases and scope</summary><p>Each prefix unit computes ReLU(matches − {a} + 1). Each pair unit computes ReLU(prefix unit + suffix matches − {b}). A positive literal contributes x and a negative literal contributes 1−x. Exactly one pair unit is active. The error e sums the units with a positive error label. The subtype s sums positive error units whose first bit is 1. Both registers hold for three steps with unit self-weight. Recall is 2 + 5e + s. The network stores {m} possible prefix codes, which can exceed the minimum. The ideal local channel copies the supplied digits.</p></details>
  </section><Evidence/></>
 }

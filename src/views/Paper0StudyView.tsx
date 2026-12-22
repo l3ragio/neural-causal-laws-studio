@@ -2,6 +2,7 @@ import { useParam } from '../params'
 import React, { useId, useRef, useState } from 'react';
 import { directRegionPath, directTarget, editCase, encodePair, PAPER0_KEYS, paper0Adapter, paper0Evidence } from '../platform/paper0';
 import './paper0.css';
+import { FeedforwardCircuit } from './FeedforwardCircuit'
 
 const fmt = new Intl.NumberFormat('en-US');
 const NUM = paper0Evidence.domain;
@@ -148,6 +149,7 @@ export function Paper0StudyView() {
       </div>
       <Surface target={target} v0={v0} v1={v1} />
     </section>
+    <FeedforwardCircuit x={v0} y={v1} threshold={row.antecedent} relu={reference.activations[1].values[0]} />
     <OnePixel target={target} />
     <StoredComparison target={target} />
   </div>;
