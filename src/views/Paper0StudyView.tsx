@@ -3,11 +3,13 @@ import React, { useId, useRef, useState } from 'react';
 import { directRegionPath, directTarget, editCase, encodePair, PAPER0_KEYS, paper0Adapter, paper0Evidence } from '../platform/paper0';
 import './paper0.css';
 import { FeedforwardCircuit } from './FeedforwardCircuit'
+import { BooleanSearch } from './BooleanSearch'
 
 const fmt = new Intl.NumberFormat('en-US');
 const NUM = paper0Evidence.domain;
 const SOURCE = paper0Evidence.source;
 const evidenceLink = (_key:string) => SOURCE.url;
+const pixelGroups = [{ label: 'Pixel 0', width: 8, decoded: true },{ label: 'Pixel 1', width: 8, decoded: true }]
 
 interface SurfaceProps { target: number; v0: number; v1: number }
 
@@ -110,13 +112,17 @@ export function Paper0StudyView() {
   const [target, setTarget] = useParam('target',5,[0,1,2,4,5,6,7,8,9]);
   const [v0, setV0] = useParam('x',249,255);
   const [v1, setV1] = useParam('y',8,255);
+  const [view, setView] = useParam('ffview','topology',['topology','relu','boolean']);
   const row = editCase(target);
   const margin = v0 - v1 - row.antecedent;
   const reference = paper0Adapter.view({ target }, [encodePair(v0, v1)])!;
   const event = directTarget(v0, v1, row.antecedent);
+  const pairMargin = (input: number) => (input >>> 8) - (input & 255) - row.antecedent
+  const pairEvent = (input: number) => Number(pairMargin(input) >= 0)
   return <div className="p0-study" data-testid="paper0-study">
     <header className="p0-intro"><h2>Paper 0 · FFNN/MNIST</h2>
       <p>Antecedent, defeat and preservation on a fixed MNIST anchor. The published results concern one baseline network, one anchor and the declared intervention domains.</p>
+      <a href="#boolean-search">Search pixel intensities</a>{' · '}
       <a href={SOURCE.url}>Published evidence · {SOURCE.edition}</a>
     </header>
     <section aria-label="Published network architecture" className="p0-architecture">
@@ -149,7 +155,15 @@ export function Paper0StudyView() {
       </div>
       <Surface target={target} v0={v0} v1={v1} />
     </section>
-    <FeedforwardCircuit x={v0} y={v1} threshold={row.antecedent} relu={reference.activations[1].values[0]} />
+    <FeedforwardCircuit x={v0} y={v1} threshold={row.antecedent} relu={reference.activations[1].values[0]} view={view} set={setView}/>
+    <BooleanSearch key={target} base={encodePair(v0,v1)} groups={pixelGroups} groupLabel="Pixels"
+      description="Search all 65,536 pairs of byte intensities on the two published pixel positions. All other pixels stay fixed. Distance in bits counts changes to their byte encodings. Distance in pixels counts how many intensity values change."
+      criteria={[
+        { id: 'target-flip', label: 'Opposite target-class event', match: (input,base) => pairEvent(input) !== pairEvent(base) },
+        { id: 'same-target', label: 'Same target-class event, different margin', match: (input,base) => pairEvent(input) === pairEvent(base) && pairMargin(input) !== pairMargin(base) },
+      ]}
+      summary={input => `Target ${target} ${pairEvent(input) ? 'present' : 'absent'} · integer margin ${pairMargin(input)}`}
+      open={input => {setV0(input >>> 8);setV1(input & 255);setView('boolean');document.getElementById('feedforward-computation')?.scrollIntoView()}}/>
     <OnePixel target={target} />
     <StoredComparison target={target} />
   </div>;

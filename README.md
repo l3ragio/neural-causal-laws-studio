@@ -18,6 +18,8 @@ All calculations run in the browser. No inference server, uploaded input, tracki
 
 The FFNN laboratory shows the 784 → 128 → 10 topology and highlights the connections for a chosen unit. Its ReLU reference and bit-by-bit Boolean circuit compute the same target event on the two-pixel slice. The recurrent laboratory lets you follow either history through all five steps with the shared recurrent connections visible. The Transformer laboratory exposes the selected head’s query–key scores, softmax weights, value products and residual write. Select a unit or jump to its layer to inspect its inputs and output.
 
+**Search the Boolean inputs** enumerates the declared finite domain at each exact distance from the reference input. The FFNN view counts bit flips in two intensity bytes or changes to whole pixel values. The RNN view compares property bits, local digits and final recall. The Transformer view compares the six route facts, route identity and the final verdict. A result opens in the corresponding Boolean graph.
+
 ## Quick start
 
 Use Node.js 22.12.0 and Python 3.13.1. From a clean checkout run

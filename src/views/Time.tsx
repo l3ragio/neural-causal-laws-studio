@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {useParam,fmt} from '../params'
 import {describe,pattern,modes,circuit,range,word,minimal,y,effects} from '../platform/temporalAtlas'
 import {Net} from './Net'
+import {BooleanSearch} from './BooleanSearch'
 import stats from '../counts.json'
 function Evidence(){
  const [info,set]=useState<any>()
@@ -27,6 +28,8 @@ export function Time({atlas}:{atlas:boolean}){
  const [p0,setP]=useParam('A',0,7),[u0,setU]=useParam('B',m-1,7),[v0,setV]=useParam('v',atlas?0:r-1,7)
  const p=p0%m,u=u0%m,v=v0%r
  const [label,setL]=useParam('read','digit',['digit','error'])
+ const [history,chooseHistory]=useParam('trace','B',['A','B'])
+ const [representation,setRepresentation]=useParam('rnnview','relu',['relu','boolean'])
  const [ii,setI]=useParam('context',0,3),[jj,setJ]=useParam('factor',a,3)
  const i=ii%n,j=jj%n===i?(i+1)%n:jj%n
  const multi=label==='digit',d=describe(f,n,a,multi)
@@ -40,6 +43,7 @@ export function Time({atlas}:{atlas:boolean}){
  const sig=range(n).map(h=>'abcd'[h])
  const neg=minimal(f,n,false),pos=minimal(f,n,true)
  const preset=modes.findIndex((_,k)=>pattern(n,a,k)===f)
+ const temporalResult = (input:number) => circuit(f,n,a,input,true)
  const matrix=<section className="card"><small>Finite enumeration · {fmt(2**(2**n))} laws</small><h2>Which cells cause an error?</h2>
  <p>Rows encode attributes of 4 ({sig.slice(0,a).join(', ')}). Columns encode attributes of 7 ({sig.slice(a).join(', ')}). Toggle any cell. A 1 means incorrect recall.</p>
  <div className="overflow"><table><thead><tr><th>4 ↓ 7 →</th>{range(r).map(q=><th key={q}>{word(q,b)}</th>)}<th>Profile</th></tr></thead>
@@ -72,7 +76,19 @@ export function Time({atlas}:{atlas:boolean}){
  <p>Positive / negative contrasts per property</p>{effects(f,n).map(([up,dn],i)=><code key={i}>{sig[i]} ↑{up} ↓{dn}</code>)}</section>
  </div>
  <section className="card"><small>Executable ReLU construction</small><h2>Where the distinction survives</h2>
- <Net {...{n,a,f,active:x,baseline:p*r+v}}/>
+ <Net {...{n,a,f,active:x,baseline:p*r+v,history,choose:chooseHistory,representation,setRepresentation}}/>
+ <BooleanSearch key={n+'-'+a+'-'+f} base={x}
+   groups={[{label:'Properties of digit 4',width:a},{label:'Properties of digit 7',width:b}]} groupLabel="Images"
+   description="Search the declared Boolean properties of the first two images in this constructed recurrent example. The local digits 4, 7, 2, 5 and 9 stay fixed. Count changed property bits or images with any changed property."
+   criteria={[
+     {id:'different-recall',label:'Same local labels, different recalled digit',match:(input,base)=>temporalResult(input).final!==temporalResult(base).final},
+     {id:'same-error-type',label:'Same error indicator, different recalled digit',match:(input,base)=>{
+       const first=temporalResult(input),second=temporalResult(base)
+       return first.error===second.error && first.final!==second.final
+     }},
+   ]}
+   summary={input=>{const run=temporalResult(input);return `Final pair (9, ${run.final}) · ${run.error?'recall error':'correct recall'}`}}
+   open={input=>{setU(input>>>b);setV(input&(r-1));chooseHistory('B');setRepresentation('boolean');document.getElementById('recurrent-computation')?.scrollIntoView()}}/>
  <div><h3>Response profiles</h3>{d.cls.map((s,t)=><p key={t}><b>P{t+1}</b> · {range(m).filter(h=>d.sig[h]===s).map(h=>word(h,a)).join(', ')} → <code>{s}</code></p>)}
  <h3>Binary laws by minimum number of states</h3>{Object.entries(cut.profiles).map(([k,v])=><div className="bar" key={k}>k={k}<progress max={2**(2**n)} value={Number(v)}/>{fmt(Number(v))}</div>)}</div>
  <details><summary>Weights, biases and scope</summary><p>Each prefix unit computes ReLU(matches − {a} + 1). Each pair unit computes ReLU(prefix unit + suffix matches − {b}). A positive literal contributes x and a negative literal contributes 1−x. Exactly one pair unit is active. The error e sums the units with a positive error label. The subtype s sums positive error units whose first bit is 1. Both registers hold for three steps with unit self-weight. Recall is 2 + 5e + s. The network stores {m} possible prefix codes, which can exceed the minimum. The ideal local channel copies the supplied digits.</p></details>

@@ -29,3 +29,21 @@
 .circuit-canvas{display:block;background:#edf5f5;border-radius:10px;margin:12px auto;width:100%;min-width:650px;max-width:900px;height:auto;cursor:crosshair}
 .circuit-scroll:focus-visible,.circuit-tabs button:focus-visible,.circuit-canvas:focus-visible{outline:2px solid #145b66;outline-offset:-2px}
 @media(min-width:1200px){.circuit-svg{max-width:100%;height:auto}}
+.search-panel{border:1px solid #c8d8dc;border-radius:12px;padding:16px;margin:16px 0;background:#f8fbfb}
+.search-panel h3{margin-top:0;font:normal 24px/1.2 Georgia,serif}
+.search-controls label{flex:1 1 155px}
+.search-controls label:first-child{flex:2 1 240px}
+.search-baseline,.search-list article{align-items:center;display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 12px;border-radius:8px}
+.search-baseline{background:#e8f3ee}
+.search-baseline output,.search-list output{font-size:.875rem;flex:1 1 190px}
+.search-bits{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem}
+.search-bit-row{display:flex;gap:2px;font:13px/1.65 Consolas,monospace}
+.search-bit-row span{width:16px;text-align:center;background:#e6eeef;border-radius:3px}
+.search-bit-row .changed{color:#7a3422;background:#fbe2d2;text-decoration:underline;font-weight:700}
+.search-distances{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:4px;margin:12px 0}
+.search-distances button{display:grid;padding:3px 4px;line-height:1.35;overflow-wrap:anywhere}
+.search-distances button span{font-size:.74rem;opacity:.8}
+.search-distances button b{font-size:.83rem}
+.search-distances button[aria-pressed=true]{color:white;background:#15635e;border-color:#15635e}
+.search-list article{background:#fff;margin-bottom:4px;border:1px solid #d5e0e2}
+.search-list article button{font-size:.82rem}

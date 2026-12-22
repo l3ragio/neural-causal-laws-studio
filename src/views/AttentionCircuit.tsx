@@ -6,6 +6,27 @@ const tokens = ['A','B','Q']
 const labels = ['Key','Lock','Inside']
 const columns = ['Token facts','Q / K / V','Query · key','Softmax','Value products','Head sum','Residual write','Logit','Access']
 
+export function RouteGates({ world, merged }: { world: number, merged: boolean }) {
+  const {tokens: values, access} = compute(world, merged)
+  const units: Unit[] = []
+  const edges: Connection[] = []
+  for (let i=0;i<2;i++) {
+    const route = tokens[i]
+    labels.forEach((label,j) => {
+      const id = route+j
+      units.push({id,label:route+' '+label,column:0,value:values[i][j]})
+      edges.push({from:id,to:route,kind:'logic'})
+    })
+    units.push({id:route,label:'AND '+route,column:1,value:values[i][6],formula:'AND of the three facts; the route ReLU gives this bit on binary inputs.'})
+    edges.push({from:route,to:'out',kind:'logic'})
+  }
+  units.push({id:'out',label:'OR verdict',column:2,value:Number(access),formula:'Access is open if either route is open.'})
+  return <>
+    <p className="small">The gates reproduce the door verdict on all 64 Boolean worlds, with either head organisation. Switch to attention computation for softmax weights, residual writes and their differences.</p>
+    <CircuitGraph name="Boolean equivalent of the Transformer verdict" columns={['Token facts','Route AND gates','Access OR gate']} units={units} edges={edges} initial="out"/>
+  </>
+}
+
 export function AttentionCircuit({ world, merged }: { world: number, merged: boolean }) {
   const d = compute(world, merged)
   const [picked, set] = useParam('head', 0, [0,1])

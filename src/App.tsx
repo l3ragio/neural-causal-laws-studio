@@ -46,7 +46,7 @@ function Foundations(){
  <p>See <a href="https://doi.org/10.5281/zenodo.24538897">antecedents, §2</a>, <a href="https://doi.org/10.5281/zenodo.25256752">consequents, Propositions 1–2</a>, <a href="https://doi.org/10.5281/zenodo.25215254">understanding, §3</a> and <a href="https://doi.org/10.5281/zenodo.25121703">temporal tests, Definitions 1–2 and Theorem 10</a>.</p></section></>
 }
 const params = new URL(location.href)
-const allowed = new Set('lab n cut law A B v read context factor world heads patch tie cell slope shear eps contract site target x y ffview bit trace step head'.split(' '))
+const allowed = new Set('lab n cut law A B v read context factor world heads patch tie cell slope shear eps contract site target x y ffview bit trace step head criterion distanceBy distance searchReference rnnview txview'.split(' '))
 for (const name of [...params.searchParams.keys()]) if (!allowed.has(name)) params.searchParams.delete(name)
 params.hash=''
 history.replaceState(null,'',params)

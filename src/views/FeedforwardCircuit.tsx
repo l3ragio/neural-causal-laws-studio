@@ -143,10 +143,12 @@ function BooleanCircuit({ x, y, threshold }: { x: number, y: number, threshold: 
   </>
 }
 
-export function FeedforwardCircuit({ x, y, threshold, relu }: { x: number, y: number, threshold: number, relu: number }) {
-  const [view, set] = useParam('ffview', 'topology', ['topology','relu','boolean'])
+export function FeedforwardCircuit({ x, y, threshold, relu, view, set }: {
+  x: number, y: number, threshold: number, relu: number,
+  view: 'topology'|'relu'|'boolean', set: (view:'topology'|'relu'|'boolean')=>void,
+}) {
   const names = { topology: 'Full FFNN', relu: 'ReLU reference', boolean: 'Boolean circuit' }
-  return <section aria-label="Feedforward computation and Boolean circuit">
+  return <section id="feedforward-computation" aria-label="Feedforward computation and Boolean circuit">
     <h3>Follow the computation</h3>
     <p className="small">The full graph shows the published classifier. The ReLU and Boolean circuits implement its target-class event on the specified two-pixel slice.</p>
     <div className="circuit-tabs" role="group" aria-label="Feedforward view">

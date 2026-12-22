@@ -1,10 +1,20 @@
 import {buildSync} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/booleanPair';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
+const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/booleanPair';export * from './src/platform/booleanSearch';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
 const t=await import('data:text/javascript;base64,'+Buffer.from(code.text).toString('base64'))
 const json=f=>JSON.parse(readFileSync(f))
 const stats=json('src/counts.json'),obs=json('public/observations.json')
+const changed = (input,base) => t.directTarget(input>>>8,input&255,152)!==t.directTarget(base>>>8,base&255,152)
+const byteBits = t.searchBooleanDomain(152<<8,[8,8],false,input=>changed(input,152<<8))
+assert.equal(byteBits[1].evaluated,16)
+assert.equal(byteBits[2].evaluated,120)
+assert.ok(byteBits[1].matches.includes((152<<8)+1))
+assert.equal(byteBits.reduce((total,row)=>total+row.evaluated,0),65535)
+assert.equal(new Set(byteBits.flatMap(row=>row.matches)).size,65536-5460)
+const pixels=t.searchBooleanDomain(152<<8,[8,8],true,input=>changed(input,152<<8))
+assert.deepEqual(pixels.map(row=>row.evaluated),[0,510,65025])
+assert.deepEqual(t.searchBooleanDomain(3,[1,1],false,value=>[1,3].includes(value))[1].matches,[1])
 assert.equal(obs.events,obs.lags['1']+obs.lags['3'])
 assert.equal(obs.replacements,34659)
 for(const row of t.paper0Evidence.direct){
