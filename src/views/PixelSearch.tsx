@@ -26,6 +26,23 @@ type Setup = {
 }
 type SearchRun = { rows: SweepRow[], baseline: string, totals: Map<string,number[]> }
 
+function readSetup(defaults: (mode:Mode)=>Setup): Setup {
+  const saved = new URL(location.href).searchParams.get('pixelSetup')
+  if (!saved) return defaults('prototypes')
+  const [mode, mask, changed, reference, levels, fullRange, extra] = saved.split(';')
+  if ((mode!=='paper0' && mode!=='prototypes') || extra!==undefined) return defaults('prototypes')
+  const start = defaults(mode)
+  const width = start.pixels.length
+  const values = reference?.split(',') ?? []
+  if (mask?.length!==width || !/^[01]+$/.test(mask) || values.length!==width ||
+      values.some(v=>!/^\d{1,3}$/.test(v) || +v>255) || !levels || !parseLevels(levels) ||
+      !['0','1'].includes(fullRange)) return start
+  const distance = changed==='all' ? changed : Number(changed)
+  if (distance!=='all' && (!Number.isInteger(distance) || distance<1 || distance>width)) return start
+  return {...start,enabled:[...mask].map(v=>v==='1'),reference:values.map(Number),
+    levels,fullRange:fullRange==='1',distance}
+}
+
 export function PixelSearch({ paperValues,target,threshold,onPaperResult }: {
   paperValues: readonly [number,number], target: number, threshold: number, onPaperResult:(x:number,y:number)=>void,
 }) {
@@ -53,7 +70,7 @@ function PixelSearchControls({ samples,paperValues,target,threshold,onPaperResul
     return {mode,pixels,enabled:pixels.map(()=>true),reference:mode==='paper0'?[...paperValues]:pixels.map(i=>anchor[i]),
       levels:'0, 64, 128, 192, 255',fullRange:mode==='paper0',distance:1}
   }
-  const [setup,setSetup] = useState(()=>initial('prototypes'))
+  const [setup,setSetup] = useState(()=>readSetup(initial))
   const [run,setRun] = useState<SearchRun|null>(null)
   const [outcome,setOutcome] = useState('')
   const [page,setPage] = useState(0)
@@ -65,6 +82,13 @@ function PixelSearchControls({ samples,paperValues,target,threshold,onPaperResul
   const levels = isPublished && setup.fullRange ? allLevels : parseLevels(setup.levels)
   const distance = setup.distance==='all' ? 'all' : Math.max(1,Math.min(setup.distance,selected))
   const pageSize = 8
+  useEffect(()=>{
+    const url=new URL(location.href)
+    if(parseLevels(setup.levels)) url.searchParams.set('pixelSetup',
+      [setup.mode,setup.enabled.map(Number).join(''),distance,setup.reference.join(','),setup.levels.trim(),Number(setup.fullRange)].join(';'))
+    else url.searchParams.delete('pixelSetup')
+    history.replaceState(null,'',url)
+  },[setup,distance])
   const targetClass = (values:readonly number[]) => isPublished
     ? directTarget(values[0],values[1],threshold) ? labels[0] : labels[1]
     : `Class ${scorePrototypes(values,referenceSets).label}`
@@ -161,6 +185,7 @@ function PixelSearchControls({ samples,paperValues,target,threshold,onPaperResul
       {!selected && <span role="status">Select a pixel to vary.</span>}
       <span className="small">Unselected pixels retain their reference values.</span>
     </div>
+    <p className="small">Copy link keeps this setup. Open the link and press Run pixel search to repeat it.</p>
     {example && <p className="small" role="status">{example}</p>}
     <div className="pixel-sweep-compare" id="pixel-sweep-comparison">
       <figure><DigitImage pixels={image(setup.reference)} marks={marks} label="Pixel search reference image"/>
