@@ -82,7 +82,7 @@ export function Time({atlas}:{atlas:boolean}){
  <Net {...{n,a,f,active:x,baseline:p*r+v,history,choose:chooseHistory,representation,setRepresentation}}/>
  <BooleanSearch key={n+'-'+a+'-'+f} base={x}
    groups={[{label:'Properties of digit 4',width:a},{label:'Properties of digit 7',width:b}]} groupLabel="Images"
-   description="Search the declared Boolean properties of the first two images in this constructed recurrent example. The local digits 4, 7, 2, 5 and 9 stay fixed. Count changed property bits or images with any changed property."
+   description="Search the declared Boolean properties of the first two images in this constructed recurrent example. The browser evaluates the recurrent state and final recall for each candidate. The local digits 4, 7, 2, 5 and 9 stay fixed. Open the Paper A S7 example above for the published recall contrast."
    criteria={[
      {id:'different-recall',label:'Same local labels, different recalled digit',match:(input,base)=>temporalResult(input).final!==temporalResult(base).final},
      {id:'same-error-type',label:'Same error indicator, different recalled digit',match:(input,base)=>{

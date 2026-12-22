@@ -22,6 +22,8 @@ The FFNN laboratory shows the 784 → 128 → 10 topology and highlights the con
 
 The FFNN laboratory shows its exact MNIST test anchor at index 2450 and the linked two-pixel controls. The RNN laboratory displays two sequences of real MNIST digits using a declared corner-pixel encoding of the constructed Boolean properties. The six display samples have their own CC BY-SA 3.0 attribution in the [data notices](public/NOTICE.txt).
 
+**Set up a pixel search** selects image positions, reference intensities and the exact number of changed pixels. The published option evaluates the two-pixel target law. The constructed option compares up to six displayed pixel values with MNIST prototypes using squared Euclidean distance. The result table shows counts per outcome, with before-and-after images for individual variants.
+
 ## Quick start
 
 Use Node.js 22.12.0 and Python 3.13.1. From a clean checkout run

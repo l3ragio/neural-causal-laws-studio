@@ -49,12 +49,13 @@ export function BooleanSearch({ base, groups, criteria, summary, open, descripti
   const [metric, setMetric] = useParam('distanceBy', 'bits', groupLabel ? ['bits','groups'] : ['bits'])
   const [rawDistance, setDistance] = useParam('distance', 1, 16)
   const [offset, setOffset] = useState(0)
+  const [searchRun, runAgain] = useState(0)
   const maxInput = 2 ** groups.reduce((sum,group)=>sum+group.width,0) - 1
   const [reference, setReference] = useParam('searchReference',-1,maxInput)
   const anchor = reference < 0 ? base : reference
   const active = criteria.find(item => item.id === criterion) ?? criteria[0]
   const rows = useMemo(() => searchBooleanDomain(anchor, groups.map(group => group.width), metric === 'groups', input => active.match(input,anchor)),
-    [anchor, groups, metric, active])
+    [anchor, groups, metric, active, searchRun])
   const distance = Math.min(rows.length - 1, Math.max(1, rawDistance))
   const bucket = rows[distance]
   const pageSize = 5
@@ -74,6 +75,7 @@ export function BooleanSearch({ base, groups, criteria, summary, open, descripti
       <label>Exact distance <select aria-label="Exact distance" value={distance} onChange={event => {setDistance(+event.target.value);setOffset(0)}}>
         {rows.slice(1).map((_, i) => <option key={i}>{i + 1}</option>)}
       </select></label>
+      <button type="button" onClick={()=>{runAgain(n=>n+1);setOffset(0)}}>Run Boolean search</button>
     </div>
     <div className="search-baseline">
       <b>Reference input</b><Bits groups={groups} value={anchor} base={anchor}/><output>{summary(anchor)}</output>
@@ -88,6 +90,7 @@ export function BooleanSearch({ base, groups, criteria, summary, open, descripti
     <p data-result="boolean-search" aria-live="polite">
       <b>{fmt(bucket.matches.length)} / {fmt(bucket.evaluated)} matches</b> at distance {distance}.
       {min > 0 ? <> First matches at distance {min}.</> : ' No match in the declared input domain.'}
+      {searchRun>0 && <> Search run {searchRun} completed.</>}
     </p>
     {bucket.matches.length>0 && <div className="search-list">
       {bucket.matches.slice(first,first+pageSize).map(value => <article key={value}>

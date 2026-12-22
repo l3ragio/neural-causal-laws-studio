@@ -29,7 +29,7 @@ function readSamples() {
   return inputData
 }
 
-function useSamples() {
+export function useSamples() {
   const [images, setImages] = useState<Samples | null>()
   useEffect(() => {
     let active = true
@@ -39,11 +39,11 @@ function useSamples() {
   return images
 }
 
-function coordinates(index:number) {
+export function coordinates(index:number) {
   return { row:Math.floor(index/side), col:index%side }
 }
 
-function put(pixels:Uint8Array, values: readonly {index:number,value:number}[]) {
+export function put(pixels:Uint8Array, values: readonly {index:number,value:number}[]) {
   if (!values.length) return pixels
   const image = pixels.slice()
   for (const {index,value} of values) image[index] = value
@@ -68,7 +68,7 @@ export function temporalPixelChanges(before:number,after:number,width:number,cut
   }).join(' / ')
 }
 
-function DigitImage({ pixels, marks, label, onPixel, selected }: {
+export function DigitImage({ pixels, marks, label, onPixel, selected }: {
   pixels: Uint8Array, marks: Mark[], label: string, onPixel?: (value:number)=>void, selected?:number,
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -98,7 +98,7 @@ function DigitImage({ pixels, marks, label, onPixel, selected }: {
   </div>
 }
 
-function Credits() {
+export function Credits() {
   return <p className="small mnist-credits">MNIST test images by Yann LeCun, Corinna Cortes and Christopher J. C. Burges.
     {' '}<a href="https://github.com/cvdfoundation/mnist">Source</a>
     {' · '}<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>

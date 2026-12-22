@@ -49,7 +49,8 @@ function Foundations(){
 const params = new URL(location.href)
 const allowed = new Set('lab n cut law A B v read context factor world heads patch tie cell slope shear eps contract site target x y ffview bit trace step head criterion distanceBy distance searchReference rnnview txview'.split(' '))
 for (const name of [...params.searchParams.keys()]) if (!allowed.has(name)) params.searchParams.delete(name)
-params.hash=''
+const anchor = ['#pixel-search-setup','#boolean-search','#mnist-pixels','#mnist-sequence','#papers'].includes(params.hash) ? params.hash : ''
+params.hash=anchor
 history.replaceState(null,'',params)
 const home='https://l3ragio.github.io/'
 const research=home+'research/'
@@ -64,6 +65,9 @@ function App(){
   document.documentElement.dataset.studioTheme=theme
   try{localStorage.setItem('studio-theme',theme)}catch{/* The page still renders with storage disabled. */}
  },[theme])
+ useEffect(()=>{
+  if(anchor)document.getElementById(anchor.slice(1))?.scrollIntoView()
+ },[key])
  function share(){
   navigator.clipboard?.writeText(location.href).then(()=>set('Link copied')).catch(()=>set(location.href))
   if(!navigator.clipboard)set(location.href)

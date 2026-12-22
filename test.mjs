@@ -2,11 +2,39 @@ import {buildSync} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/booleanPair';export * from './src/platform/booleanSearch';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
+const code=buildSync({stdin:{contents:"export * from './src/platform/routes';export * from './src/platform/paper0';export * from './src/platform/booleanPair';export * from './src/platform/booleanSearch';export * from './src/platform/pixelSweep';export * from './src/platform/temporalAtlas';export * from './src/platform/causalKnowledge'",resolveDir:process.cwd()},platform:'node',bundle:true,format:'esm',write:false}).outputFiles[0]
 const t=await import('data:text/javascript;base64,'+Buffer.from(code.text).toString('base64'))
 const json=f=>JSON.parse(readFileSync(f))
 const stats=json('src/counts.json'),obs=json('public/observations.json')
 const mnist=json('public/mnist-samples.json')
+const proofs=Object.values(mnist.samples).map(sample=>{
+ const pixels=Buffer.from(sample.rows.join(''),'hex')
+ return {label:sample.label,values:t.prototypePixels.map(i=>pixels[i])}
+})
+const baseline=proofs.find(p=>p.label===3).values
+for(const p of proofs) assert.equal(t.scorePrototypes(p.values,proofs).label,p.label)
+const levels=t.parseLevels('255, 0, 128, 128')
+assert.deepEqual(levels,[0,128,255])
+assert.equal(t.parseLevels('-1,256'),null)
+const brute=[]
+const kValues=baseline.map(value=>[...new Set([value,...levels])])
+for(let i=0;i<kValues.reduce((m,a)=>m*a.length,1);i++){
+ let code=i
+ const v=kValues.map(a=>{const x=a[code%a.length];code=Math.floor(code/a.length);return x})
+ const distance=v.filter((value,j)=>value!==baseline[j]).length
+ if(distance)brute.push({values:v,distance,label:String(t.scorePrototypes(v,proofs).label)})
+}
+const compareRows=rows=>rows.map(row=>JSON.stringify(row)).sort()
+const on=baseline.map(()=>true), classify=v=>String(t.scorePrototypes(v,proofs).label)
+assert.deepEqual(compareRows(t.enumeratePixelSweep(baseline,on,levels,'all',classify)),compareRows(brute))
+for(let d=1;d<=6;d++){
+ assert.deepEqual(compareRows(t.enumeratePixelSweep(baseline,on,levels,d,classify)),compareRows(brute.filter(row=>row.distance===d)))
+}
+const mask=[true,false,true,false,false,true]
+assert.deepEqual(compareRows(t.enumeratePixelSweep(baseline,mask,levels,3,classify)),compareRows(brute.filter(row=>row.distance===3 && row.values.every((v,i)=>mask[i]||v===baseline[i]))))
+const published=t.enumeratePixelSweep([0,0],[true,true],Array.from({length:256},(_,i)=>i),2,v=>String(t.directTarget(v[0],v[1],152)))
+assert.equal(published.length,255**2)
+assert.equal(published.filter(row=>row.label==='1').length,5460-104)
 assert.equal(mnist.split,'test')
 assert.equal(mnist.size,28)
 assert.equal(Object.keys(mnist.samples).length,6)

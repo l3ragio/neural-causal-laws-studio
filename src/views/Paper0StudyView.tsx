@@ -5,6 +5,7 @@ import './paper0.css';
 import { FeedforwardCircuit } from './FeedforwardCircuit'
 import { BooleanSearch } from './BooleanSearch'
 import { FeedforwardPixels } from './MnistPixels'
+import { PixelSearch } from './PixelSearch'
 
 const fmt = new Intl.NumberFormat('en-US');
 const NUM = paper0Evidence.domain;
@@ -123,10 +124,12 @@ export function Paper0StudyView() {
   return <div className="p0-study" data-testid="paper0-study">
     <header className="p0-intro"><h2>Paper 0 · FFNN/MNIST</h2>
       <p>Antecedent, defeat and preservation on a fixed MNIST anchor. The published results concern one baseline network, one anchor and the declared intervention domains.</p>
-      <a href="#mnist-pixels">View the MNIST pixels</a>{' · '}<a href="#boolean-search">Search pixel intensities</a>{' · '}
+      <a href="#mnist-pixels">View the MNIST pixels</a>{' · '}<a href="#pixel-search-setup">Set up a pixel search</a>{' · '}<a href="#boolean-search">Search the Boolean pair</a>{' · '}
       <a href={SOURCE.url}>Published evidence · {SOURCE.edition}</a>
     </header>
     <FeedforwardPixels x={v0} y={v1} onX={setV0} onY={setV1} target={target} threshold={row.antecedent}/>
+    <PixelSearch key={target} paperValues={[v0,v1]} target={target} threshold={row.antecedent}
+      onPaperResult={(x,y)=>{setV0(x);setV1(y);document.getElementById('mnist-pixels')?.scrollIntoView()}}/>
     <section aria-label="Published network architecture" className="p0-architecture">
       <h3>Published classifier</h3>
       <ol aria-label="Feedforward computation">
