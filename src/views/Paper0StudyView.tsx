@@ -128,7 +128,7 @@ export function Paper0StudyView() {
       <a href={SOURCE.url}>Published evidence · {SOURCE.edition}</a>
     </header>
     <FeedforwardPixels x={v0} y={v1} onX={setV0} onY={setV1} target={target} threshold={row.antecedent}/>
-    <PixelSearch key={target} paperValues={[v0,v1]} target={target} threshold={row.antecedent}
+    <PixelSearch key={`pixel-setup-${target}`} paperValues={[v0,v1]} target={target} threshold={row.antecedent}
       onPaperResult={(x,y)=>{setV0(x);setV1(y);document.getElementById('mnist-pixels')?.scrollIntoView()}}/>
     <section aria-label="Published network architecture" className="p0-architecture">
       <h3>Published classifier</h3>
@@ -159,7 +159,7 @@ export function Paper0StudyView() {
       <Surface target={target} v0={v0} v1={v1} />
     </section>
     <FeedforwardCircuit x={v0} y={v1} threshold={row.antecedent} relu={reference.activations[1].values[0]} view={view} set={setView}/>
-    <BooleanSearch key={target} base={encodePair(v0,v1)} groups={pixelGroups} groupLabel="Pixels"
+    <BooleanSearch key={`pair-search-${target}`} base={encodePair(v0,v1)} groups={pixelGroups} groupLabel="Pixels"
       description="Search all 65,536 pairs of byte intensities on the two published pixel positions. All other pixels stay fixed. Distance in bits counts changes to their byte encodings. Distance in pixels counts how many intensity values change."
       criteria={[
         { id: 'target-flip', label: 'Opposite target-class event', match: (input,base) => pairEvent(input) !== pairEvent(base) },
