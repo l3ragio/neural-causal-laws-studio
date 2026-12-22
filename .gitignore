@@ -1,0 +1,5 @@
+node_modules/
+dist/
+verifiers/results/
+__pycache__/
+*.pyc

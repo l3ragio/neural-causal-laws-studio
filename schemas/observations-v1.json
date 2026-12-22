@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "study",
+    "source",
+    "locator",
+    "events",
+    "replacements",
+    "lags",
+    "historical",
+    "g3",
+    "g3Witnesses"
+  ],
+  "properties": {
+    "schema": {
+      "const": "laws-observations/1"
+    },
+    "study": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "locator": {
+      "type": "string"
+    },
+    "events": {
+      "type": "integer"
+    },
+    "replacements": {
+      "type": "integer"
+    },
+    "lags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "1",
+        "3"
+      ],
+      "properties": {
+        "1": {
+          "type": "integer"
+        },
+        "3": {
+          "type": "integer"
+        }
+      }
+    },
+    "historical": {
+      "type": "string"
+    },
+    "g3": {
+      "type": "integer"
+    },
+    "g3Witnesses": {
+      "type": "integer"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

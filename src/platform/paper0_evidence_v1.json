@@ -1,0 +1,47 @@
+{
+  "schema": "becenr-paper0-public-evidence-v1",
+  "source": {
+    "edition": "MERGED_P042",
+    "doi": "10.5281/zenodo.24167400",
+    "url": "https://doi.org/10.5281/zenodo.24167400",
+    "sha256": "691a9a778def9ab2e7864016867b99baa4b269605970b02e0db9413c17fc6ae6",
+    "licence": "CC BY 4.0"
+  },
+  "domain": {
+    "layers": [784, 128, 10],
+    "anchorClass": 3,
+    "numberOfPixels": 784,
+    "intensityLevels": 256,
+    "onePixelEvaluations": 200704,
+    "distinctOnePixelImages": 199921,
+    "pairEvaluations": 65536,
+    "ordinaryDatasetSize": 70000,
+    "testDatasetSize": 10000,
+    "baselineTestAccuracyPercent": 97.3
+  },
+  "direct": [
+    { "target": 0, "antecedent": 149, "defeater": 107, "pairTargetCount": 5778 },
+    { "target": 1, "antecedent": 133, "defeater": 123, "pairTargetCount": 7626 },
+    { "target": 2, "antecedent": 145, "defeater": 111, "pairTargetCount": 6216 },
+    { "target": 4, "antecedent": 157, "defeater": 99, "pairTargetCount": 4950 },
+    { "target": 5, "antecedent": 141, "defeater": 115, "pairTargetCount": 6670 },
+    { "target": 6, "antecedent": 150, "defeater": 106, "pairTargetCount": 5671 },
+    { "target": 7, "antecedent": 152, "defeater": 104, "pairTargetCount": 5460 },
+    { "target": 8, "antecedent": 142, "defeater": 114, "pairTargetCount": 6555 },
+    { "target": 9, "antecedent": 144, "defeater": 112, "pairTargetCount": 6328 }
+  ],
+  "training": [
+    { "target": 0, "antecedent": 220, "defeater": 227, "shamRemoved": false, "testChanged": 35, "testAccuracyPercent": 97.33 },
+    { "target": 2, "antecedent": 213, "defeater": 244, "shamRemoved": true, "testChanged": 33, "testAccuracyPercent": 97.25 },
+    { "target": 4, "antecedent": 249, "defeater": 165, "shamRemoved": true, "testChanged": 45, "testAccuracyPercent": 97.20 },
+    { "target": 5, "antecedent": 242, "defeater": 193, "shamRemoved": true, "testChanged": 38, "testAccuracyPercent": 97.24 },
+    { "target": 6, "antecedent": 195, "defeater": 240, "shamRemoved": false, "testChanged": 38, "testAccuracyPercent": 97.25 },
+    { "target": 7, "antecedent": 215, "defeater": 241, "shamRemoved": true, "testChanged": 27, "testAccuracyPercent": 97.26 },
+    { "target": 8, "antecedent": 154, "defeater": 249, "shamRemoved": true, "testChanged": 34, "testAccuracyPercent": 97.29 },
+    { "target": 9, "antecedent": 200, "defeater": 248, "shamRemoved": true, "testChanged": 32, "testAccuracyPercent": 97.26 }
+  ],
+  "sameLaw": [
+    { "target": 5, "directParametersChanged": 795, "trainedParametersChanged": 91563, "onePixelClassLawDifferences": 0 },
+    { "target": 7, "directParametersChanged": 795, "trainedParametersChanged": 91564, "onePixelClassLawDifferences": 358 }
+  ]
+}

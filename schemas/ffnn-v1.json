@@ -1,0 +1,190 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source",
+    "domain",
+    "direct",
+    "training",
+    "sameLaw"
+  ],
+  "properties": {
+    "schema": {
+      "const": "becenr-paper0-public-evidence-v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edition",
+        "doi",
+        "url",
+        "sha256",
+        "licence"
+      ],
+      "properties": {
+        "edition": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layers",
+        "anchorClass",
+        "numberOfPixels",
+        "intensityLevels",
+        "onePixelEvaluations",
+        "distinctOnePixelImages",
+        "pairEvaluations",
+        "ordinaryDatasetSize",
+        "testDatasetSize",
+        "baselineTestAccuracyPercent"
+      ],
+      "properties": {
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "anchorClass": {
+          "type": "integer"
+        },
+        "numberOfPixels": {
+          "type": "integer"
+        },
+        "intensityLevels": {
+          "type": "integer"
+        },
+        "onePixelEvaluations": {
+          "type": "integer"
+        },
+        "distinctOnePixelImages": {
+          "type": "integer"
+        },
+        "pairEvaluations": {
+          "type": "integer"
+        },
+        "ordinaryDatasetSize": {
+          "type": "integer"
+        },
+        "testDatasetSize": {
+          "type": "integer"
+        },
+        "baselineTestAccuracyPercent": {
+          "type": "number"
+        }
+      }
+    },
+    "direct": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "antecedent",
+          "defeater",
+          "pairTargetCount"
+        ],
+        "properties": {
+          "target": {
+            "type": "integer"
+          },
+          "antecedent": {
+            "type": "integer"
+          },
+          "defeater": {
+            "type": "integer"
+          },
+          "pairTargetCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "training": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "antecedent",
+          "defeater",
+          "shamRemoved",
+          "testChanged",
+          "testAccuracyPercent"
+        ],
+        "properties": {
+          "target": {
+            "type": "integer"
+          },
+          "antecedent": {
+            "type": "integer"
+          },
+          "defeater": {
+            "type": "integer"
+          },
+          "shamRemoved": {
+            "type": "boolean"
+          },
+          "testChanged": {
+            "type": "integer"
+          },
+          "testAccuracyPercent": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "sameLaw": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "directParametersChanged",
+          "trainedParametersChanged",
+          "onePixelClassLawDifferences"
+        ],
+        "properties": {
+          "target": {
+            "type": "integer"
+          },
+          "directParametersChanged": {
+            "type": "integer"
+          },
+          "trainedParametersChanged": {
+            "type": "integer"
+          },
+          "onePixelClassLawDifferences": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

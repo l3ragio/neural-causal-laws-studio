@@ -1,0 +1,15 @@
+{
+  "schema": "laws-observations/1",
+  "study": "C3",
+  "source": "10.5281/zenodo.25522579",
+  "locator": "R, section 3.6 and Table 5. Timing re-tabulated in S7 of v3 (10.5281/zenodo.25536403).",
+  "events": 5,
+  "replacements": 34659,
+  "lags": {
+    "1": 3,
+    "3": 2
+  },
+  "historical": "BLIND_INTEGRITY_PENDING",
+  "g3": 2396,
+  "g3Witnesses": 0
+}

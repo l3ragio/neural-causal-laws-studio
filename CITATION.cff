@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and the preprint associated with your laboratory."
+type: software
+title: Neural Causal Laws Studio
+version: 1.0.0
+date-released: 2026-12-22
+authors:
+  - family-names: Bragetti
+    given-names: Davide
+    orcid: https://orcid.org/0009-0008-7645-8241
+repository-code: https://github.com/l3ragio/neural-causal-laws-studio
+url: https://l3ragio.github.io/neural-causal-laws-studio/
+license: Apache-2.0
+references:
+  - {type: report, title: "Synthesizing Antecedent and Defeater Structure in Exact Neural Causal Laws by Direct Editing and Training", authors: [{family-names: Bragetti, given-names: Davide}], doi: 10.5281/zenodo.25536339}
+  - {type: report, title: "Causal Laws over Time: Detection, Persistence and Recovery in Recurrent Neural Networks", authors: [{family-names: Bragetti, given-names: Davide}], doi: 10.5281/zenodo.25536403}
+  - {type: report, title: "Causal Laws in Transformers: When Interventions Recover, Distinguish and Edit Mechanisms", authors: [{family-names: Bragetti, given-names: Davide}], doi: 10.5281/zenodo.25536466}
