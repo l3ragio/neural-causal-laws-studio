@@ -24,6 +24,8 @@ The FFNN laboratory shows its exact MNIST test anchor at index 2450 and the link
 
 **Set up a pixel search** selects image positions, reference intensities and the exact number of changed pixels. The published option evaluates the two-pixel target law. The constructed option compares up to six displayed pixel values with MNIST prototypes using squared Euclidean distance. The result table shows counts per outcome, with before-and-after images for individual variants. The shared link preserves the setup so the recipient can run it again.
 
+Click an image to inspect a pixel. Marked pixels have independent search levels, a reference value and a manual preview. The constructed classifier can start from any of the six included digits. Select a count in the results table to open the corresponding class and distance.
+
 ## Quick start
 
 Use Node.js 22.12.0 and Python 3.13.1. From a clean checkout run

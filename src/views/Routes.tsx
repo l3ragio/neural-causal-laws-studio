@@ -14,11 +14,19 @@ export function Routes(){
  const [cell,pick]=useParam('cell',1,15)
  const [view,setView]=useParam('txview','attention',['attention','boolean'])
  const d=compute(w,mode==='merged'),fp=recover(id,tie,slope,shear,eps),s=fp.cells[cell]
+ const available=routes(w)
  const slider=(name:string,x:number,set:(n:number)=>void,max:number)=><label>{name} · {x/1000}<input type="range" min="0" max={max} value={x} onChange={e=>set(+e.target.value)}/></label>
  return <>
  <section className="card"><small>Executable Transformer · Paper B, Fig. 6</small><h2>Can Alice enter the room?</h2>
  <p>Each route requires a key, a matching lock and a door to the room. Switch facts independently. The answer records access. The route actually taken would need another observation.</p>
- <div className="grid">{['K / P','J / Q'].map((l,i)=><div key={i}><h3>{l}</h3><div className="bits">{['Has key','Opens door','Leads inside'].map((name,h)=>{const b=1<<(5-i*3-h);return <button key={h} aria-pressed={!!(w&b)} onClick={()=>setW(w^b)}>{name} · {Number(!!(w&b))}</button>})}</div></div>)}</div>
+ <div className="bits" role="group" aria-label="Route examples">
+ {[[0,'Neither route'],[56,'Only route A'],[7,'Only route B'],[63,'Both routes']].map(([world,name])=>
+ <button key={world} type="button" aria-pressed={w===world} onClick={()=>setW(Number(world))}>{name}</button>)}
+ <a href="#boolean-search">Search route alternatives</a>
+ </div>
+ <div className="grid">{['Route A · K / P','Route B · J / Q'].map((l,i)=><div key={i}><h3>{l}</h3>
+ <output className="small">{available[i]?'Route available':'Route blocked'}</output>
+ <div className="bits">{['Has key','Opens door','Leads inside'].map((name,h)=>{const b=1<<(5-i*3-h);return <button key={h} aria-pressed={!!(w&b)} onClick={()=>setW(w^b)}>{name} · {Number(!!(w&b))}</button>})}</div></div>)}</div>
  <div className="controls ribbon"><label>Query organisation<select value={mode} onChange={e=>setM(e.target.value as typeof mode)}><option value="separate">Two position-selective heads</option><option value="merged">One symmetric head</option></select></label>
  <b data-result="decision">World {w.toString(2).padStart(6,'0')} · {d.access?'Open':'Closed'}</b></div>
  <div id="transformer-computation">

@@ -32,6 +32,8 @@ for(let d=1;d<=6;d++){
 }
 const mask=[true,false,true,false,false,true]
 assert.deepEqual(compareRows(t.enumeratePixelSweep(baseline,mask,levels,3,classify)),compareRows(brute.filter(row=>row.distance===3 && row.values.every((v,i)=>mask[i]||v===baseline[i]))))
+assert.deepEqual(t.enumeratePixelSweep(baseline,[true,false,false,false,false,false],levels,1,classify,[[255]]),
+ [{values:[255,...baseline.slice(1)],distance:1,label:'7'}])
 const published=t.enumeratePixelSweep([0,0],[true,true],Array.from({length:256},(_,i)=>i),2,v=>String(t.directTarget(v[0],v[1],152)))
 assert.equal(published.length,255**2)
 assert.equal(published.filter(row=>row.label==='1').length,5460-104)

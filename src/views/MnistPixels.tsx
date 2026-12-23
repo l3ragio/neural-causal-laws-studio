@@ -84,6 +84,14 @@ export function DigitImage({ pixels, marks, label, onPixel, selected }: {
   return <div className="mnist-digit">
     <canvas ref={ref} width={side} height={side} role="img" aria-label={label}
       data-mnist-image
+      tabIndex={onPixel ? 0 : undefined}
+      onKeyDown={onPixel ? event=>{
+        const index=selected??0
+        const {row,col}=coordinates(index)
+        const offset=event.key==='ArrowLeft' && col>0?-1:event.key==='ArrowRight' && col<side-1?1:
+          event.key==='ArrowUp' && row>0?-side:event.key==='ArrowDown' && row<side-1?side:0
+        if (event.key.startsWith('Arrow')) {event.preventDefault();onPixel(index+offset)}
+      } : undefined}
       onClick={onPixel ? event=>{
         const rect=event.currentTarget.getBoundingClientRect()
         const row=Math.min(side-1,Math.floor((event.clientY-rect.top)*side/rect.height))
@@ -104,20 +112,24 @@ export function Credits() {
     {' · '}<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
 }
 
-function Magnifier({ before, after, row, col, marks }: {
-  before:Uint8Array,after:Uint8Array,row:number,col:number,marks:Mark[],
+function Magnifier({ before, after, row, col, marks, onPixel }: {
+  before:Uint8Array,after:Uint8Array,row:number,col:number,marks:Mark[],onPixel?:(index:number)=>void,
 }) {
   const cells=Array.from({length:20},(_,i)=>(row+Math.floor(i/5))*side+col+i%5)
   return <div className="mnist-zoom" role="group" aria-label="Magnified pixel values">
     {cells.map(index=>{
       const mark=marks.find(m=>m.index===index)
       const {row,col}=coordinates(index)
-      return <div key={index} title={`Pixel ${index}, row ${row}, column ${col}: ${before[index]} → ${after[index]}`}
+      const Cell = mark && onPixel ? 'button' : 'div'
+      return <Cell key={index} title={`Pixel ${index}, row ${row}, column ${col}: ${before[index]} → ${after[index]}`}
+        type={Cell==='button'?'button':undefined}
+        onClick={Cell==='button'?()=>onPixel?.(index):undefined}
+        aria-label={Cell==='button'?`Pixel ${index} · intensity ${after[index]}`:undefined}
         style={{background:`rgb(${after[index]} ${after[index]} ${after[index]})`,
           color:after[index]>147?'#171717':'#fff',outlineColor:mark?.color}}
         className={mark?'marked-pixel':''}>
         {mark?<><b>{index}</b><span>{before[index]} → {after[index]}</span></>:<span>{after[index]}</span>}
-      </div>
+      </Cell>
     })}
   </div>
 }
@@ -152,7 +164,7 @@ export function FeedforwardPixels({ x,y,onX,onY,target,threshold }: {
             style={{borderColor:mark.color}}>Pixel {mark.index}</button>)}
         </div>
         <h4>Top-left corner · rows 0–3, columns 0–4</h4>
-        <Magnifier before={anchor} after={after} row={0} col={0} marks={marks}/>
+        <Magnifier before={anchor} after={after} row={0} col={0} marks={marks} onPixel={select}/>
         <p data-result="mnist-pixel" aria-live="polite">Pixel <b>{selected}</b> · row {row}, column {col} · intensity <b>{anchor[selected]} → {after[selected]}</b></p>
         {controls}
         <p data-result="mnist-target" aria-live="polite"><b>Target {target} {x-y>=threshold?'present':'absent'}</b> · {x} − {y} {x-y>=threshold?'≥':'<'} {threshold}</p>
@@ -175,7 +187,7 @@ export function RecurrentPixels({ width, cut, prefixA, prefixB, suffix, recalls,
   const original = images[sequence[focus]].pixels
   return <section className="card mnist-panel" id="mnist-sequence" aria-labelledby="sequence-heading">
     <h3 id="sequence-heading">The five MNIST frames in both histories</h3>
-    <p>These test images illustrate the constructed sequence in Paper A, §S7. A marked corner cell represents one Boolean property with intensity 0 or 255. The local digits are supplied by the construction. The final memory readout is computed from its recurrent state.</p>
+    <p>Select a frame and click a highlighted cell in its magnified corner to switch its intensity between 0 and 255. Frame 2 is shared by both histories. These test images illustrate Paper A, §S7. The construction supplies the local digit labels and computes the final readout from recurrent state.</p>
     <div className="mnist-histories">
       {histories.map(h=><div key={h.name} className="mnist-history" aria-label={`MNIST history ${h.name}`} role="group">
         <b>{h.name}</b>
@@ -198,19 +210,17 @@ export function RecurrentPixels({ width, cut, prefixA, prefixB, suffix, recalls,
         const values=frameValues(focus===0?h.bits:suffix,count)
         const after=put(original,values)
         return <div key={h.name}><p>History {h.name} · magnified corner</p>
-          <Magnifier before={original} after={after} row={0} col={23} marks={active}/>
+          <div role="group" aria-label={`Edit the marked pixels in history ${h.name}`}>
+            <Magnifier before={original} after={after} row={0} col={23} marks={active} onPixel={index=>{
+              const mask=1<<(count-1-corner.indexOf(index))
+              if (focus===0) h.update(h.bits^mask)
+              else onSuffix(suffix^mask)
+            }}/>
+          </div>
           <p className="small">{values.map(({index,value},i)=>{
             const {row,col}=coordinates(index)
             return `${'abcd'[(focus===0?0:cut)+i]}: pixel ${index} (r${row}, c${col}) ${original[index]} → ${value}`
           }).join(' · ')}</p>
-          {(focus===0 || h.name==='B') && <div className="pixel-choices" role="group" aria-label={focus===0?'Edit the marked pixels in history '+h.name:'Edit the common frame'}>
-            {values.map(({index,value},i)=><button type="button" key={index} aria-pressed={value===255}
-              onClick={()=>{
-                const mask=1<<(count-1-i)
-                if (focus===0) h.update(h.bits^mask)
-                else onSuffix(suffix^mask)
-              }} style={{borderColor:palette[i]}}>Pixel {index} · {value}</button>)}
-          </div>}
         </div>
       })}</div> : <p>This frame is held fixed in both histories.</p>}
     </div>

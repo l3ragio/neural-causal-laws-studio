@@ -26,9 +26,10 @@ export type SweepRow = { values: number[], distance: number, label: string }
 export function enumeratePixelSweep(
   reference: readonly number[], enabled: readonly boolean[], levels: readonly number[],
   distance: number | 'all', classify: (input: readonly number[])=>string,
+  overrides?: readonly (readonly number[] | undefined)[],
 ) {
   const selected = enabled.flatMap((on,i)=>on?[i]:[])
-  const alternatives = selected.map(i=>levels.filter(value=>value!==reference[i]))
+  const alternatives = selected.map(i=>(overrides?.[i] ?? levels).filter(value=>value!==reference[i]))
   const current = [...reference]
   const rows: SweepRow[] = []
   function visit(i:number, changed:number) {

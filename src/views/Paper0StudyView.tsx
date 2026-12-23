@@ -128,7 +128,7 @@ export function Paper0StudyView() {
       <a href={SOURCE.url}>Published evidence · {SOURCE.edition}</a>
     </header>
     <FeedforwardPixels x={v0} y={v1} onX={setV0} onY={setV1} target={target} threshold={row.antecedent}/>
-    <PixelSearch key={`pixel-setup-${target}`} paperValues={[v0,v1]} target={target} threshold={row.antecedent}
+    <PixelSearch key={`pixel-setup-${target}`} paperValues={[v0,v1]} target={target} threshold={row.antecedent} onTarget={setTarget}
       onPaperResult={(x,y)=>{setV0(x);setV1(y);document.getElementById('mnist-pixels')?.scrollIntoView()}}/>
     <section aria-label="Published network architecture" className="p0-architecture">
       <h3>Published classifier</h3>

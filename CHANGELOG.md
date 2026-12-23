@@ -10,6 +10,8 @@ The FFNN and recurrent labs show six attributed MNIST test images, marked pixels
 
 The FFNN laboratory can run configured intensity sweeps at an exact number of changed pixels. Results show the published class event for two pixels or full predicted labels for a separate, six-pixel nearest-prototype classifier.
 
+Click an image to inspect its pixels, give an individual pixel different search levels, or preview an intensity before starting a search. The FFNN classifier accepts any of the six included digits as the reference. Class counts open matching examples. RNN corner cells and Transformer route presets can be operated directly.
+
 ## 1.0.0 · 22 December 2026
 
 First public edition. Five client-side labs, a finite atlas with independent reconstruction, numerical attention diagrams, exact fingerprints, public evidence schemas and shareable experiments.

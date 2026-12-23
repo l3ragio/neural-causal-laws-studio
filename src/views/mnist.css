@@ -4,13 +4,15 @@
 .mnist-digit{width:100%;aspect-ratio:1;position:relative;background:#0b0b0b;border-radius:4px;line-height:0;outline:1px solid #52580f25}
 .mnist-digit canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:inherit}
 .mnist-digit canvas:hover{cursor:crosshair}
+.mnist-digit canvas:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .pixel-mark{position:absolute;width:3.571429%;height:3.571429%;outline:1.5px solid currentColor;outline-offset:-1px;z-index:1;pointer-events:none}
 .pixel-mark.selected{outline-width:2px;box-shadow:0 0 0 2px #141619,0 0 0 3px currentColor;z-index:2}
 .mnist-panel figcaption,.mnist-credits{font-size:.84rem;margin-top:8px;color:var(--muted)}
 .mnist-zoom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:405px;background:#3c4148;border:1px solid #3c4148;padding:2px;border-radius:5px}
-.mnist-zoom>div{min-height:34px;padding:2px 1px;text-align:center;display:grid;align-content:center;font: .75rem/1.2 ui-monospace,Consolas,monospace}
+.mnist-zoom>div,.mnist-zoom>button{min-height:34px;padding:2px 1px;border:0;border-radius:0;text-align:center;display:grid;align-content:center;font: .75rem/1.2 ui-monospace,Consolas,monospace}
 .mnist-zoom .marked-pixel{outline:2px solid;outline-offset:-2px}
-.mnist-zoom>div b{font-size:.69rem}
+.mnist-zoom b{font-size:.69rem}
+.mnist-zoom>button:hover{outline-width:3px}
 .pixel-choices{display:flex;flex-wrap:wrap;gap:6px}
 .mnist-panel h4{margin:9px 0;font:600 .94rem/1.28 var(--sans,system-ui)}
 .mnist-histories{display:grid;gap:8px;max-width:830px}
